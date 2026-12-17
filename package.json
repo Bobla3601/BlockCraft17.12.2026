@@ -1,0 +1,30 @@
+{
+  "name": "blockcraft",
+  "productName": "BlockCraft",
+  "version": "20.0.0",
+  "description": "BlockCraft",
+  "author": "BlockCraft",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.blockcraft.game",
+    "files": [
+      "index.html",
+      "main.js",
+      "fonts/**"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "BlockCraft.exe"
+    }
+  }
+}

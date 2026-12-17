@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+def gameDir = layout.buildDirectory.dir('game')
+android {
+  namespace 'com.blockcraft.game'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.blockcraft.game'
+    minSdk 24
+    targetSdk 34
+    versionCode 20
+    versionName '20.0'
+  }
+  signingConfigs { debug { storeFile file('debug.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } }
+  sourceSets { main { assets.srcDirs = [gameDir.get().asFile] } }
+}
+tasks.register('copyGame', Copy) {
+  from(rootProject.file('..')) { include 'index.html', 'fonts/**' }
+  into gameDir
+}
+preBuild.dependsOn 'copyGame'
